@@ -1,1 +1,92 @@
-<p>dashboard-component works!</p>
+<h2>Dash board services</h2>
+
+<div class="table-container">
+
+    <button mat-raised-button color="primary" (click)="addRow()">
+        Add Row
+    </button>
+
+    <form [formGroup]="form" (ngSubmit)="submit()">
+        <table mat-table [dataSource]="dataSource" class="mat-elevation-z8">
+            <!-- Name Column -->
+            <ng-container matColumnDef="name">
+                <th mat-header-cell *matHeaderCellDef>Name</th>
+                <td mat-cell *matCellDef="let row; let i = index" [formGroup]="row">
+
+                    <!-- <mat-form-field appearance="outline" class="full-width">
+                        <input matInput placeholder="Name" [formControl]="row.get('name')">
+                    </mat-form-field>
+                -->
+                    <!-- EDIT MODE -->
+                    <mat-form-field *ngIf="row.get('isEdit')?.value" appearance="outline" class="full-width">
+                        <input matInput formControlName="name" placeholder="Enter name">
+                    </mat-form-field>
+
+                    <!-- VIEW MODE -->
+                    <span *ngIf="!row.value.isEdit">{{ row.value.name }}</span>
+
+                </td>
+            </ng-container>
+
+            <!-- Age Column -->
+            <ng-container matColumnDef="age">
+                <th mat-header-cell *matHeaderCellDef>Age</th>
+                <td mat-cell *matCellDef="let row; let i = index" [formGroup]="row">
+                    <!-- <mat-form-field appearance="outline" class="full-width">
+                        <input matInput type="number" placeholder="Age" [formControl]="row.get('name')">
+                    </mat-form-field> -->
+
+                    <!-- EDIT MODE -->
+                    @if (row.get('isEdit')?.value) {
+                    <mat-form-field appearance="outline" class="full-width">
+                        <input matInput type="number" formControlName="age" placeholder="Enter age">
+                    </mat-form-field>
+                    }
+
+                    <!-- VIEW MODE -->
+                    @if (!row.get('isEdit')?.value) {
+                    <span>{{ row.get('age')?.value }}</span>
+                    }
+
+
+
+                </td>
+            </ng-container>
+
+            <!-- Actions Column -->
+            <ng-container matColumnDef="actions">
+                <th mat-header-cell *matHeaderCellDef>Actions</th>
+
+                <td mat-cell *matCellDef="let row; let i = index">
+                    <div style="display: flex; gap: 8px;">
+                        @if (!row.get('isEdit')?.value) {
+                        <button mat-icon-button color="primary" (click)="editRow(i)">
+                            <mat-icon>edit</mat-icon>
+                        </button>
+                        }
+
+                        <button mat-icon-button color="warn" (click)="removeRow(i)" [disabled]="rows.length === 1">
+                            <mat-icon>delete</mat-icon>
+                        </button>
+                    </div>
+                    <!-- SAVE BUTTON -->
+                    @if (row.get('isEdit')) {
+                    <button mat-icon-button color="accent" (click)="saveRow(i)">
+                        <mat-icon>check</mat-icon>
+                    </button>
+                    }
+
+                </td>
+            </ng-container>
+
+            <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+            <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+
+        </table>
+
+        <button mat-raised-button color="accent" type="submit" style="margin-top: 16px;">
+            Submit
+        </button>
+
+    </form>
+</div>

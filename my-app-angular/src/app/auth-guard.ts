@@ -9,10 +9,10 @@ export const authGuard: CanActivateFn = (route, state) => {
   const router = inject(Router)
 
   if (authService.isLoggedIn()) {
-    alert('Access granted by Auth Guard');
+    console.log('Access granted by Auth Guard');
     return true;
   } else {
-    alert('Access denied by Auth Guard. Redirecting to Login.');
+    console.log('Access denied by Auth Guard. Redirecting to Login.');
     router.createUrlTree(['/login']);
     return false;
   }

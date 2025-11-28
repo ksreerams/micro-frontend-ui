@@ -1,6 +1,5 @@
-import { Component, OnInit } from '@angular/core';
-import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
-import { LoginService } from '../../services/login-service';
+import { Component } from '@angular/core';
+import { FormArray, FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { AuthService } from '../../services/auth-service';
 import { Router } from '@angular/router';
 import { inject } from '@angular/core';
@@ -23,14 +22,18 @@ import { MatIconModule } from '@angular/material/icon';
     MatIconModule, MatCardModule, MatFormFieldModule, 
     MatInputModule, MatButtonModule ],
   templateUrl: './login-component.html',
-  styleUrl: './login-component.css',
+  styleUrls: ['./login-component.css'],
 })
 export class LoginComponent {
 
   public title: string = 'Login with Your Credentials';
-
+  
   private formBuilder = inject(FormBuilder);
-  constructor(private authService: AuthService, private router: Router) { }
+  
+  hide = true;
+  
+  constructor(private authService: AuthService, private router: Router) {
+   }
 
   username: string = '';
   password: string = '';
@@ -42,41 +45,20 @@ export class LoginComponent {
     password: ['', Validators.required]
   });
 
-  nextId = 4;
-
   onLogin(): void {
+    alert('Logging in user: ' + this.loginFormGroup.value.username);
+    console.log(this.loginFormGroup.value.username);
+    this.username = this.loginFormGroup.value.username || '';
+    this.password = this.loginFormGroup.value.password || '';
     const success = this.authService.login(this.username, this.password);
+    alert('Login success: ' + success);
     if (success) {
-      this.router.navigate(['/dashboard']);
+      this.router.navigateByUrl('/dashboard');
     } else {
       this.errorMessage = 'Invalid username or password';
-      this.router.navigate
+      // keep user on login page and show error message
     }
   }
-
-  dataSource = new MatTableDataSource<RowData>([
-    { id: 1, name: 'Goal 1 ', value: 'Achieve 100% test coverage' },
-    { id: 2, name: 'Goal 2 ', value: 'Implement CI/CD pipeline' },
-    { id: 3, name: 'Goal 3 ', value: 'Optimize application performance' } 
-  ])
-
-  addRow() {
-    alert("Adding new row");
-    const newRow: RowData = {id:0, name:'', value:''}
-    const data = this.dataSource.data;
-    data.push(newRow);
-    this.dataSource.data = [...data]; // refresh table
-
-  }
-
-  displayedColumns: string[] = ['id', 'name', 'value'];
-
-  removeRow(index: number) {
-    const data = this.dataSource.data;
-    data.splice(index, 1);
-    this.dataSource.data = [...data]; // refresh table
-  }
-
 
 }
 
